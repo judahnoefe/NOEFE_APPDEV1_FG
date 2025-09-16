@@ -1,0 +1,15 @@
+<h2>Product List</h2>
+
+<ul class="product-list">
+  <li *ngFor="let product of app.products; let i = index" class="product-card">
+    <div class="info">
+      <p><b>{{ product.name }}</b></p>
+      <p>{{ product.price | currency:'PHP':'symbol-narrow':'1.2-2' }}</p>
+      <p>Available Stock: {{ product.stock }}</p>
+    </div>
+    <div>
+      <button *ngIf="product.stock > 0" (click)="app.addToCart(product)" class="cart-btn">Add to Cart</button>
+      <span *ngIf="product.stock === 0" class="out-of-stock">Out of Stock</span>
+    </div>
+  </li>
+</ul>

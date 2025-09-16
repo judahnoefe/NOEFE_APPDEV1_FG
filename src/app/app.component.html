@@ -1,0 +1,29 @@
+<nav class="navbar">
+  <a class="navbar-brand" routerLink="/">Joob's Diginook</a>
+  <div class="nav-links">
+    <a class="nav-link" routerLink="/products" routerLinkActive="active">Products</a>
+    <a class="nav-link" routerLink="/cart" routerLinkActive="active">Cart ({{ cart.length }})</a>
+  </div>
+
+  <div class="search-bar">
+    <input 
+      type="text" 
+      [(ngModel)]="searchQuery" 
+      (input)="updateSuggestions()" 
+      placeholder="Search products..." 
+    />
+    <ul *ngIf="suggestions.length > 0" class="suggestions">
+      <li *ngFor="let suggestion of suggestions" (click)="goToProduct(suggestion)">
+        {{ suggestion.name }}
+      </li>
+    </ul>
+  </div>
+</nav>
+
+<main class="content">
+  <router-outlet></router-outlet>
+</main>
+
+<footer class="footer">
+  <p>&copy; 2025 Joob's Diginook. All rights reserved.</p>
+</footer>
